@@ -1,4 +1,4 @@
-import { ExternalLink, Github, BarChart3, Brain } from 'lucide-react';
+import { ExternalLink, Github, BarChart3, Brain, Trophy } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useAnimations';
 
 const projects = [
@@ -42,6 +42,27 @@ const projects = [
       'https://three-stage-neural-network-architecture-for-sleep-ewypo63ci.vercel.app/',
     gradient: 'from-accent-purple to-pink-500',
     glow: 'group-hover:shadow-accent-purple/20',
+  },
+
+  {
+    icon: Trophy,
+    title: 'AI-Powered Sports Quiz Generation Agent',
+    tech: ['Python', 'Streamlit', 'Google Gemini', 'ChromaDB', 'RAG'],
+    description:
+      'An intelligent sports quiz application that combines historical sports facts with live news to generate dynamic, AI-powered multiple-choice quizzes.',
+    features: [
+      'Multi-sport quizzes with difficulty levels',
+      'Retrieval-Augmented Generation (RAG)',
+      'Live sports news via DuckDuckGo Search',
+      'Performance dashboard and quiz history',
+      'Question explanations and retrieved context',
+    ],
+    githubUrl:
+      'https://github.com/UmaSupraja/AI-Powered-Sports-Quiz-Generation-Agent',
+    liveUrl:
+      'https://umasupraja-ai-powered-sports-quiz-generation-agent-app-qg3mia.streamlit.app/',
+    gradient: 'from-amber-400 to-orange-500',
+    glow: 'group-hover:shadow-amber-400/20',
   },
 ];
 export default function Projects() {
