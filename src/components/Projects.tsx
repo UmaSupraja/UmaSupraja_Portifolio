@@ -84,10 +84,14 @@ export default function Projects() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <div
                 key={project.title}
-                className={`group glass p-6 sm:p-8 card-hover hover:shadow-2xl ${project.glow}`}
+                className={`group glass p-6 sm:p-8 card-hover hover:shadow-2xl ${project.glow} ${
+                  index === projects.length - 1 && projects.length % 2 === 1
+                    ? 'lg:col-span-2 lg:w-[calc(50%-1rem)] lg:justify-self-center'
+                    : ''
+                }`}
               >
                 <div className="flex items-start gap-4 mb-5">
                   <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${project.gradient} flex items-center justify-center shrink-0`}>
