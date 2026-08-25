@@ -29,8 +29,8 @@ const contactInfo = [
   {
     icon: Github,
     label: 'GitHub',
-    value: 'github.com/suprajaputrevu',
-    href: 'https://github.com/suprajaputrevu',
+    value: 'github.com/UmaSupraja',
+    href: 'https://github.com/UmaSupraja',
   },
   {
     icon: MapPin,
