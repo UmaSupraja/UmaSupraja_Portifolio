@@ -4,6 +4,14 @@ import { useScrollAnimation } from '../hooks/useAnimations';
 
 const assetUrl = (assetPath: string) => `${import.meta.env.BASE_URL}${assetPath}`;
 
+type Certification = {
+  title: string;
+  certificateUrl: string;
+  logoUrl?: string;
+  logoAlt?: string;
+  Icon?: typeof Award;
+};
+
 const education = [
   {
     institution: 'Dadi Institute of Engineering & Technology',
@@ -28,25 +36,16 @@ const education = [
   },
 ];
 
-const certifications = [
-  {
-    title: 'Google AI & Machine Learning Internship',
-    icon: '🎓',
-    certificateUrl: assetUrl('certificates/google-ai-machine-learning.pdf'),
-  },
-  {
-    title: 'APSSDC Data Analytics Internship',
-    icon: '🌐',
-    certificateUrl: assetUrl('certificates/apssdc.pdf'),
-  },
+const certifications: Certification[] = [
   {
     title: 'IC-PINAKA 2026 International Conference on Neural Algorithms',
-    icon: '💻',
+    Icon: Award,
     certificateUrl: assetUrl('certificates/ic-pinaka.pdf'),
   },
   {
     title: 'Web Design & Development - GUVI by APSSDC',
-    icon: '📱',
+    logoUrl: assetUrl('logos/guvi.png'),
+    logoAlt: 'GUVI',
     certificateUrl: assetUrl('certificates/guvi.pdf'),
   },
 ];
@@ -124,8 +123,12 @@ export default function Education() {
               <div className="grid gap-4">
                 {certifications.map((cert, i) => (
                   <div key={i} className="glass p-4 card-hover flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-purple/20 to-pink-500/20 flex items-center justify-center shrink-0 text-lg">
-                      {cert.icon}
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-purple/20 to-pink-500/20 flex items-center justify-center shrink-0 p-2">
+                      {cert.logoUrl ? (
+                        <img src={cert.logoUrl} alt={cert.logoAlt} className="h-full w-full object-contain" />
+                      ) : cert.Icon ? (
+                        <cert.Icon className="h-5 w-5 text-accent-cyan" aria-hidden="true" />
+                      ) : null}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-gray-300 text-sm">{cert.title}</p>
@@ -143,45 +146,44 @@ export default function Education() {
                   </div>
                 ))}
 
-                <div className="glass overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setNxtwaveOpen((open) => !open)}
-                    aria-expanded={nxtwaveOpen}
-                    aria-controls="nxtwave-certifications"
-                    className="flex w-full items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-white/5"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-purple/20 to-pink-500/20 text-lg">
-                        🎓
-                      </span>
-                      <span className="text-sm font-semibold text-gray-200">Nextwave Certifications</span>
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-accent-cyan transition-transform duration-300 ${nxtwaveOpen ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-
-                  {nxtwaveOpen && (
-                    <div id="nxtwave-certifications" className="border-t border-white/10 px-4 pb-5">
-                      <div className="mx-auto h-8 w-px bg-gradient-to-b from-accent-cyan to-accent-purple" />
-                      <div className="flex flex-wrap justify-center gap-3">
-                        {nxtwaveCertifications.map((cert) => (
-                          <a
-                            key={cert.title}
-                            href={cert.certificateUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="min-w-32 flex-1 rounded-xl border border-accent-cyan/20 bg-accent-cyan/5 px-4 py-3 text-center text-sm font-medium text-gray-200 transition-all hover:-translate-y-0.5 hover:border-accent-cyan hover:bg-accent-cyan/10 hover:text-white sm:flex-none"
-                          >
-                            {cert.title}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
               </div>
+            </div>
+
+            <div className="glass overflow-hidden lg:col-span-2">
+              <button
+                type="button"
+                onClick={() => setNxtwaveOpen((open) => !open)}
+                aria-expanded={nxtwaveOpen}
+                aria-controls="nxtwave-certifications"
+                className="flex w-full items-center justify-center gap-3 p-5 text-center transition-colors hover:bg-white/5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-purple/20 to-pink-500/20 text-lg">
+                  <img src={assetUrl('logos/nxtwave.svg')} alt="Nxtwave" className="h-5 w-8 object-contain" />
+                </span>
+                <span className="text-sm font-semibold text-gray-200">Nxtwave Certifications</span>
+                <ChevronDown
+                  className={`h-5 w-5 shrink-0 text-accent-cyan transition-transform duration-300 ${nxtwaveOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {nxtwaveOpen && (
+                <div id="nxtwave-certifications" className="border-t border-white/10 px-5 pb-6">
+                  <div className="mx-auto h-10 w-px bg-gradient-to-b from-accent-cyan to-accent-purple" />
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {nxtwaveCertifications.map((cert) => (
+                      <a
+                        key={cert.title}
+                        href={cert.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="min-w-40 rounded-xl border border-accent-cyan/20 bg-accent-cyan/5 px-5 py-3 text-center text-sm font-medium text-gray-200 transition-all hover:-translate-y-0.5 hover:border-accent-cyan hover:bg-accent-cyan/10 hover:text-white"
+                      >
+                        {cert.title}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
