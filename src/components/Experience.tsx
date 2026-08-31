@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useAnimations';
 
+const assetUrl = (assetPath: string) => `${import.meta.env.BASE_URL}${assetPath}`;
+
 const internships = [
   {
     company: 'Google AI & Machine Learning',
@@ -18,7 +20,7 @@ const internships = [
       'AI development practices',
       'Analytical problem solving',
     ],
-    certificateUrl: '/certificates/google-ai-machine-learning.pdf',
+    certificateUrl: assetUrl('certificates/google-ai-machine-learning.pdf'),
     gradient: 'from-blue-500 to-cyan-400',
   },
 
@@ -32,9 +34,9 @@ const internships = [
       'Dashboard development',
       'Reporting and visualization',
     ],
-    githubUrl: 'https://github.com/UmaSupraja/Credit-Path-AI',
-    liveUrl: 'https://umasupraja.github.io/Credit-Path-AI/',
-    certificateUrl: '/certificates/apssdc.pdf',
+    githubUrl: 'https://github.com/UmaSupraja/Interactive-Cybercrime-Dashboard',
+    liveUrl: 'https://interactive-cybercrime-dashboard-jymx7jvqsmue3chggg7x3x.streamlit.app/',
+    certificateUrl: assetUrl('certificates/apssdc.pdf'),
     gradient: 'from-accent-cyan to-accent-blue',
   },
 
@@ -48,7 +50,9 @@ const internships = [
       'Agile learning',
       'Software engineering practices',
     ],
-    certificateUrl: '/certificates/infosys-springboard.pdf',
+    githubUrl: 'https://github.com/UmaSupraja/Credit-Path-AI',
+    liveUrl: 'https://umasupraja.github.io/Credit-Path-AI/',
+    certificateUrl: assetUrl('certificates/infosys-springboard.pdf'),
     gradient: 'from-accent-purple to-blue-500',
   },
 ];

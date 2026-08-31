@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Download, FolderOpen, Mail, ChevronDown, Sparkles } from 'lucide-react';
 
 const roles = ['Python Developer', 'Software Engineer', 'ML Enthusiast'];
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -72,7 +73,7 @@ export default function Hero() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up animate-delay-400">
             <a
-              href="/resume.pdf"
+              href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"

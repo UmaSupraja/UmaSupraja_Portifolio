@@ -40,6 +40,8 @@ const contactInfo = [
   },
 ];
 
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+
 export default function Contact() {
   const { ref, isVisible } = useScrollAnimation();
 
@@ -113,7 +115,7 @@ export default function Contact() {
               </div>
 
               <a
-                href="/resume.pdf"
+                href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary mt-8 w-full justify-center"
